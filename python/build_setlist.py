@@ -23,18 +23,13 @@ def generate_output_filename(input_filename):
 
 
 def clean_filename(song_title) -> str:
-    """Clean song title to match expected filename format"""
-    # Remove or replace invalid filename characters
-    cleaned = re.sub(r'[<>:"/\\|?*]', "", song_title.strip())
-    # Replace spaces and other characters with underscores
-    cleaned = re.sub(r"[\s\-\.,;!@#$%^&*()+=\[\]{}~`]", "_", cleaned)
-    # Remove multiple consecutive underscores
-    cleaned = re.sub(r"_+", "_", cleaned)
+    """Clean song title to match expected filename format (lower_snake_case)"""
+    # Replace any non-alphanumeric character with an underscore, also ensuring 
+    # that multiple undesireable characters are replaced by a single underscore
+    cleaned = re.sub(r"\W+", "_", song_title.strip())
     # Remove leading/trailing underscores
     cleaned = cleaned.strip("_")
-    # Convert to lowercase
-    cleaned = cleaned.lower()
-    return cleaned
+    return cleaned.lower()
 
 
 def find_song_file(song_title, songs_folder):
